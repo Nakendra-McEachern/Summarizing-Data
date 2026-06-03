@@ -1,0 +1,145 @@
+-- =====================================================
+-- W3_PA_SummarizingData.sql
+-- Nakendra McEachern
+-- Week 3 Performance Assessment: Summarizing Data
+-- =====================================================
+
+-- =====================================================
+-- Question 1
+-- Find the minimum and maximum values in NUM_1.
+-- =====================================================
+
+SELECT MIN(num_1) AS minimum,
+MAX(num_1) AS maximum
+FROM sec1103;
+
+-- =====================================================
+-- Question 2
+-- Find the minimum and maximum values in NUM_1
+-- where ROW_ID is less than 8.
+-- =====================================================
+
+SELECT MIN(num_1) AS minimum,
+MAX(num_1) AS maximum
+FROM sec1103
+WHERE row_id < 8;
+
+-- =====================================================
+-- Question 3
+-- Count total rows, non-null values,
+-- and null values in NUM_1.
+-- =====================================================
+
+SELECT COUNT(*) AS total_rows,
+COUNT(num_1) AS non_null_rows,
+COUNT(*) - COUNT(num_1) AS null_rows
+FROM sec1106;
+
+-- =====================================================
+-- Question 4
+-- Count distinct combinations of NUM_1 and NUM_2.
+-- =====================================================
+
+SELECT COUNT(DISTINCT num_1 || ',' || num_2)
+AS distinct_combinations
+FROM sec1103;
+
+-- =====================================================
+-- Question 5A
+-- Add NUM_1 and NUM_2 row by row.
+-- =====================================================
+
+SELECT row_id,
+num_1,
+num_2,
+num_1 + num_2 AS row_total
+FROM sec1103;
+
+-- =====================================================
+-- Question 5B
+-- Add each column first.
+-- =====================================================
+
+SELECT SUM(num_1) + SUM(num_2)
+AS column_total
+FROM sec1103;
+
+-- =====================================================
+-- Question 5C
+-- Replace nulls with zeros before adding.
+-- =====================================================
+
+SELECT SUM(NVL(num_1,0))
++ SUM(NVL(num_2,0))
+AS corrected_total
+FROM sec1103;
+
+-- =====================================================
+-- Question 6
+-- Group by COL_1 and sum COL_3.
+-- =====================================================
+
+SELECT col_1,
+SUM(col_3) AS total_col_3
+FROM sec1202
+GROUP BY col_1;
+
+-- =====================================================
+-- Question 7
+-- Group by COL_1 and COL_2 and sum COL_3.
+-- =====================================================
+
+SELECT col_1,
+col_2,
+SUM(col_3) AS total_col_3
+FROM sec1202
+GROUP BY col_1,
+col_2;
+
+-- =====================================================
+-- Question 8A
+-- Show all rows from SEC1202.
+-- =====================================================
+
+SELECT *
+FROM sec1202;
+
+-- =====================================================
+-- Question 8B
+-- Show grand total of COL_3.
+-- =====================================================
+
+SELECT SUM(col_3) AS grand_total
+FROM sec1202;
+
+-- =====================================================
+-- Question 8C
+-- Optional UNION example showing detail rows
+-- and grand total together.
+-- =====================================================
+
+SELECT TO_CHAR(row_id) AS row_id,
+col_1,
+col_2,
+col_3
+FROM sec1202
+
+UNION ALL
+
+SELECT 'TOTAL',
+NULL,
+NULL,
+SUM(col_3)
+FROM sec1202;
+
+-- =====================================================
+-- Question 9
+-- Group by COL_1 and show only groups
+-- where the sum of COL_2 is greater than 20.
+-- =====================================================
+
+SELECT col_1,
+SUM(col_2) AS total_col_2
+FROM sec1211
+GROUP BY col_1
+HAVING SUM(col_2) > 20;
